@@ -12,7 +12,7 @@
 #     shield: reviung41
 #
 ---
-board: ["nice_nano_v2"]
+board: ["nice_nano@2"]
 shield: ["cradio_left", "cradio_right"]
 include:
   - board: glove80_lh
