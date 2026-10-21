@@ -52,7 +52,6 @@
 #define U_EP_TOG &ext_power EP_TOG
 
 #define AS(keycode) &as keycode
-#define RALT_MINUS_DQT &ht_minus_dqt RALT 0
 /* #define U_MT(MOD, TAP) &mt MOD TAP */
 #define U_LT(LAYER, TAP) &lt LAYER TAP
 #define U_MTL(mod, keycode) &hml mod keycode
@@ -238,20 +237,15 @@ ZMK_BEHAVIOR(dot_gt, mod_morph,
   mods = <(MOD_LSFT|MOD_RSFT)>;
 )
 
-ZMK_BEHAVIOR(minus_dqt, mod_morph, 
-  bindings = <&kp MINUS>, <&kp DQT>;
+ZMK_BEHAVIOR(ralt_minus_dqt, mod_morph,
+  bindings = <&hmr RALT MINUS>, <&hmr RALT DQT>;
   mods = <(MOD_LSFT|MOD_RSFT)>;
+  keep-mods = <(MOD_LSFT|MOD_RSFT)>;
 )
 
 ZMK_BEHAVIOR(slash_lt, mod_morph, 
   bindings = <&shifted_kp LT SLASH>, <&kp LT>;
   mods = <(MOD_LSFT|MOD_RSFT)>;
-)
-
-ZMK_BEHAVIOR(ht_minus_dqt, hold_tap,
-  bindings = <&kp>, <&minus_dqt>;
-  flavor = "tap-preferred";
-  tapping-term-ms = <200>;
 )
 
 ZMK_BEHAVIOR(skq, sticky_key,
@@ -442,24 +436,24 @@ ZMK_COMBO(lt, &equal_left, RB1 RB4, U_BASE U_ALT U_EXTRA, 300)
 
 
 ZMK_BASE_LAYER(U_BASE,
-  &kp B,             &kp L,          &kp D,               &kp W,               &kp Z,                 &apos_under,      &kp F,              &kp O,            &kp U,          &kp J,          \
-  U_MTL(LGUI, N),    U_MTL(LALT, R), U_MTL(LCTRL, T),     U_MTL_f(LSHFT,S),    U_MTL(LGUI, G),        U_MTR(LGUI, Y),   U_MTR_f(LSHIFT, H), U_MTR(LCTRL, A),   U_MTR(LALT, E), U_MTR(LGUI, I), \
-  U_LT(U_BUTTON, Q), U_MTL(RALT, X), U_MTL(LA(LCTRL), M), U_MTL(LA(LSHFT), C), &kp V,                 &kp K,            &kp P,              &dot_gt,          RALT_MINUS_DQT, &slash_lt ,     \
-  U_NP,              U_NP,           U_LT(U_MEDIA, ESC),  &lt U_NAV SPACE,     U_LT(U_MOUSE, TAB),    U_LT(U_SYM, RET), U_LT(U_NUM, BSPC),  U_LT(U_FUN, DEL), U_NP,           U_NP
+  &kp B,             &kp L,          &kp D,               &kp W,               &kp Z,                 &apos_under,      &kp F,              &kp O,            &kp U,           &kp J,          \
+  U_MTL(LGUI, N),    U_MTL(LALT, R), U_MTL(LCTRL, T),     U_MTL_f(LSHFT,S),    U_MTL(LGUI, G),        U_MTR(LGUI, Y),   U_MTR_f(LSHIFT, H), U_MTR(LCTRL, A),  U_MTR(LALT, E),  U_MTR(LGUI, I), \
+  U_LT(U_BUTTON, Q), U_MTL(RALT, X), U_MTL(LA(LCTRL), M), U_MTL(LA(LSHFT), C), &kp V,                 &kp K,            &kp P,              &dot_gt,          &ralt_minus_dqt, &slash_lt ,     \
+  U_NP,              U_NP,           U_LT(U_MEDIA, ESC),  &lt U_NAV SPACE,     U_LT(U_MOUSE, TAB),    U_LT(U_SYM, RET), U_LT(U_NUM, BSPC),  U_LT(U_FUN, DEL), U_NP,            U_NP
 )
 
 ZMK_BASE_LAYER(U_ALT,
-  &kp B,             &kp L,          &kp D,               &kp W,               &kp Z,                 &apos_under,       &kp F,              &kp O,            &kp U,          &kp J,          \
-  U_MTL(LGUI, N),    U_MTL(LALT, R), U_MTL(LCTRL, T),     U_MTL_f(LSHFT,S),    U_MTL(LGUI, G),        U_MTR(LGUI, Y),    U_MTR_f(LSHIFT, H), U_MTR(LCTRL, A),   U_MTR(LALT, E), U_MTR(LGUI, I), \
-  U_LT(U_BUTTON, Q), U_MTL(RALT, X), U_MTL(LA(LCTRL), M), U_MTL(LA(LSHFT), C), &kp V,                 &kp K,             &kp P,              &dot_gt,          RALT_MINUS_DQT, &slash_lt ,     \
-  U_NP,              U_NP,           U_LT(U_MEDIA, ESC),  &ak_sc,              &ak_tab,               U_LT(U_SYM, RET),  U_LT(U_NUM, BSPC),  U_LT(U_FUN, DEL), U_NP,           U_NP
+  &kp B,             &kp L,          &kp D,               &kp W,               &kp Z,                 &apos_under,       &kp F,              &kp O,            &kp U,           &kp J,          \
+  U_MTL(LGUI, N),    U_MTL(LALT, R), U_MTL(LCTRL, T),     U_MTL_f(LSHFT,S),    U_MTL(LGUI, G),        U_MTR(LGUI, Y),    U_MTR_f(LSHIFT, H), U_MTR(LCTRL, A),  U_MTR(LALT, E),  U_MTR(LGUI, I), \
+  U_LT(U_BUTTON, Q), U_MTL(RALT, X), U_MTL(LA(LCTRL), M), U_MTL(LA(LSHFT), C), &kp V,                 &kp K,             &kp P,              &dot_gt,          &ralt_minus_dqt, &slash_lt ,     \
+  U_NP,              U_NP,           U_LT(U_MEDIA, ESC),  &ak_sc,              &ak_tab,               U_LT(U_SYM, RET),  U_LT(U_NUM, BSPC),  U_LT(U_FUN, DEL), U_NP,            U_NP
 )
 
 ZMK_BASE_LAYER(U_EXTRA,
-  &kp Q,             &kp W,          &kp E,               &kp R,               &kp T,                 &kp Y,            &kp U,             &kp I,            &kp O,            &kp P,                 \
-  U_MTL(LGUI, A),    U_MTL(LALT, S), U_MTL(LCTRL, D),     U_MTL_f(LSHFT,F),    U_MTL(LGUI, G),        U_MTR(LGUI, H),   U_MTR_f(LSHFT, J), U_MTR(LCTRL, K),  U_MTR(LALT, L),   U_MTR(LGUI, SQT),       \
+  &kp Q,             &kp W,          &kp E,               &kp R,               &kp T,                 &kp Y,            &kp U,               &kp I,            &kp O,            &kp P,                 \
+  U_MTL(LGUI, A),    U_MTL(LALT, S), U_MTL(LCTRL, D),     U_MTL_f(LSHFT,F),    U_MTL(LGUI, G),        U_MTR(LGUI, H),   U_MTR_f(LSHFT, J),   U_MTR(LCTRL, K),  U_MTR(LALT, L),   U_MTR(LGUI, SQT),      \
   U_LT(U_BUTTON, Z), U_MTL(RALT, X), U_MTL(LA(LCTRL), C), U_MTL(LA(LSHFT), V), &kp B,                 &kp N,            U_MTR(LA(LCTRL), M), &kp COMMA,        U_MTR(RALT, DOT), U_LT(U_BUTTON, SLASH), \
-  U_NP,              U_NP,           U_LT(U_MEDIA, ESC),  &lt U_NAV SPACE,     U_LT(U_MOUSE, TAB),    U_LT(U_SYM, RET), U_LT(U_NUM, BSPC),  U_LT(U_FUN, DEL), U_NP,           U_NP
+  U_NP,              U_NP,           U_LT(U_MEDIA, ESC),  &lt U_NAV SPACE,     U_LT(U_MOUSE, TAB),    U_LT(U_SYM, RET), U_LT(U_NUM, BSPC),   U_LT(U_FUN, DEL), U_NP,             U_NP
 )
 
 ZMK_BASE_LAYER(U_TAP,
