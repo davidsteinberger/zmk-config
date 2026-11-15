@@ -13,7 +13,7 @@
     &sk RALT    K00     K01     K02     K03       K04                                     K05       K06       K07       K08       K09     AS(EQUAL)    \
     &kp ESC     K10     K11     K12     K13       K14                                     K15       K16       K17       K18       K19     &comma_qmark \
     &kp LSHFT   K20     K21     K22     K23       K24                                     K25       K26       K27       K28       K29     &kp RSHFT    \
-                        U_CPY   U_PST   U_NP                                              &kp LGUI  AS(LBKT)  AS(RBKT)                       \
+                        U_CPY   U_PST   U_NP                                              &kp LGUI  &lbkt_lpar &rbkt_rpar                     \
                                                           K33  K34  K32    K37  K35  K36                                                      \
 )
 
@@ -24,12 +24,22 @@
 // Alt+Tab swapper, requires PR #1366
 ZMK_BEHAVIOR(swapper, tri_state,
   bindings = <&kt LGUI>, <&kp TAB>, <&kt LGUI>;
-  timeout-ms = <350>;
+  timeout-ms = <200>;
   ignored-key-positions = <LF1 LM1 RM1>;
 )
 
+// [ / ] on tap, { / } on hold or shift, ( / ) with alt
+ZMK_BEHAVIOR(lbkt_lpar, mod_morph,
+  bindings = <&as LBKT>, <&kp LPAR>;
+  mods = <(MOD_LALT|MOD_RALT)>;
+)
+ZMK_BEHAVIOR(rbkt_rpar, mod_morph,
+  bindings = <&as RBKT>, <&kp RPAR>;
+  mods = <(MOD_LALT|MOD_RALT)>;
+)
+
 ZMK_COMBO(pdot_comma_qmark, &comma_qmark, RB1 RB2, U_BASE U_ALT )
-ZMK_COMBO(sk_shift, &sk LSHFT, RH2 RB2, U_BASE U_ALT )
+/* ZMK_COMBO(sk_shift, &sk LSHFT, RH2 RB2, U_BASE U_ALT ) */
 ZMK_COMBO(ip, &ip, LH2 LT2 RM4, U_BASE U_ALT)
 ZMK_COMBO(ep, &ep, LH2 LT2 RM3, U_BASE U_ALT)
 ZMK_COMBO(iw, &iw, LH2 LT1 RM4, U_BASE U_ALT)
