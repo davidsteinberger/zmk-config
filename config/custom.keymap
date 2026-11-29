@@ -10,15 +10,16 @@
 
 #define U_BASE   0
 #define U_ALT    1
-#define U_EXTRA  2
-#define U_TAP    3
-#define U_BUTTON 4
-#define U_NAV    5
-#define U_MOUSE  6
-#define U_MEDIA  7
-#define U_NUM    8
-#define U_SYM    9
-#define U_FUN    10
+#define U_CAPS   2 // only active alongside caps-word; must sit above U_ALT, below U_EXTRA
+#define U_EXTRA  3
+#define U_TAP    4
+#define U_BUTTON 5
+#define U_NAV    6
+#define U_MOUSE  7
+#define U_MEDIA  8
+#define U_NUM    9
+#define U_SYM    10
+#define U_FUN    11
 
 #define U_NP &none // key is not present
 #define U_NA &none // present but not available for use
@@ -191,8 +192,19 @@ ZMK_BEHAVIOR(u_out_tog, mod_morph,
 
 
 // caps word shift function
+// Caps-word also turns on U_CAPS, which swaps apos_under for a plain underscore.
+// caps_layer ends on the same keys caps-word does, so the two stay in sync.
+ZMK_BEHAVIOR(caps_layer, auto_layer,
+  continue-list = <UNDERSCORE BACKSPACE DELETE>;
+  ignore-alphas;
+  ignore-numbers;
+  ignore-modifiers;
+)
+ZMK_BEHAVIOR(caps_word_u, macro,
+  bindings = <&caps_word>, <&caps_layer U_CAPS>;
+)
 ZMK_BEHAVIOR(caps, mod_morph, 
-  bindings = <&caps_word>, <&kp CAPS>;
+  bindings = <&caps_word_u>, <&kp CAPS>;
   mods = <(MOD_LSFT|MOD_RSFT)>;
 )
 
@@ -405,6 +417,22 @@ ZMK_BEHAVIOR(mo_kp, hold_tap,
   flavor = "tap-preferred";
   bindings = <&mo>, <&kp>;
 )
+ZMK_BEHAVIOR(mo_sk, hold_tap,
+  tapping-term-ms = <200>;
+  quick-tap-ms = <0>;
+  flavor = "tap-preferred";
+  bindings = <&mo>, <&sk_del>;
+)
+// Tap: sticky shift | tap again: del | further taps: del
+ZMK_BEHAVIOR(sk_del_morph, mod_morph,
+  bindings = <&sk LSHFT>, <&kp DEL>;
+  mods = <(MOD_LSFT|MOD_RSFT)>;
+)
+ZMK_ADAPTIVE_KEY(
+  sk_del,
+  bindings = <&sk_del_morph>;
+  del { trigger-keys = <DEL>; max-prior-idle-ms = <500>; bindings = <&kp DEL>; };
+)
 
 ZMK_ADAPTIVE_KEY(
   ak_tab,
@@ -438,15 +466,22 @@ ZMK_COMBO(lt, &equal_left, RB1 RB4, U_BASE U_ALT U_EXTRA, 300)
 ZMK_BASE_LAYER(U_BASE,
   &kp B,             &kp L,          &kp D,               &kp W,               &kp Z,                 &apos_under,      &kp F,              &kp O,            &kp U,           &kp J,          \
   U_MTL(LGUI, N),    U_MTL(LALT, R), U_MTL(LCTRL, T),     U_MTL_f(LSHFT,S),    U_MTL(LGUI, G),        U_MTR(LGUI, Y),   U_MTR_f(LSHIFT, H), U_MTR(LCTRL, A),  U_MTR(LALT, E),  U_MTR(LGUI, I), \
-  U_LT(U_BUTTON, Q), U_MTL(RALT, X), U_MTL(LA(LCTRL), M), U_MTL(LA(LSHFT), C), &kp V,                 &kp K,            &kp P,              &dot_gt,          &ralt_minus_dqt, &slash_lt ,     \
-  U_NP,              U_NP,           U_LT(U_MEDIA, ESC),  &lt U_NAV SPACE,     U_LT(U_MOUSE, TAB),    U_LT(U_SYM, RET), U_LT(U_NUM, BSPC),  U_LT(U_FUN, DEL), U_NP,            U_NP
+  U_LT(U_BUTTON, Q), U_MTL(RALT, X), U_MTL(LA(LCTRL), M), U_MTL(LA(LSHFT), C), U_MTL(LALT, V),        &kp K,            &kp P,              &dot_gt,          &ralt_minus_dqt, &slash_lt ,     \
+  U_NP,              U_NP,           U_LT(U_MEDIA, ESC),  &lt U_NAV SPACE,     U_LT(U_MOUSE, TAB),    U_LT(U_SYM, RET), U_LT(U_NUM, BSPC),  &mo_sk U_FUN 0,        U_NP,            U_NP
 )
 
 ZMK_BASE_LAYER(U_ALT,
   &kp B,             &kp L,          &kp D,               &kp W,               &kp Z,                 &apos_under,       &kp F,              &kp O,            &kp U,           &kp J,          \
   U_MTL(LGUI, N),    U_MTL(LALT, R), U_MTL(LCTRL, T),     U_MTL_f(LSHFT,S),    U_MTL(LGUI, G),        U_MTR(LGUI, Y),    U_MTR_f(LSHIFT, H), U_MTR(LCTRL, A),  U_MTR(LALT, E),  U_MTR(LGUI, I), \
-  U_LT(U_BUTTON, Q), U_MTL(RALT, X), U_MTL(LA(LCTRL), M), U_MTL(LA(LSHFT), C), &kp V,                 &kp K,             &kp P,              &dot_gt,          &ralt_minus_dqt, &slash_lt ,     \
-  U_NP,              U_NP,           U_LT(U_MEDIA, ESC),  &ak_sc,              &ak_tab,               U_LT(U_SYM, RET),  U_LT(U_NUM, BSPC),  U_LT(U_FUN, DEL), U_NP,            U_NP
+  U_LT(U_BUTTON, Q), U_MTL(RALT, X), U_MTL(LA(LCTRL), M), U_MTL(LA(LSHFT), C), U_MTL(LALT, V),        &kp K,             &kp P,              &dot_gt,          &ralt_minus_dqt, &slash_lt ,     \
+  U_NP,              U_NP,           U_LT(U_MEDIA, ESC),  &ak_sc,              &ak_tab,               U_LT(U_SYM, RET),  U_LT(U_NUM, BSPC),  &mo_sk U_FUN 0,        U_NP,            U_NP
+)
+
+ZMK_BASE_LAYER(U_CAPS,
+  &trans, &trans, &trans, &trans, &trans, &kp UNDER, &trans, &trans, &trans, &trans, \
+  &trans, &trans, &trans, &trans, &trans, &trans, &trans, &trans, &trans, &trans, \
+  &trans, &trans, &trans, &trans, &trans, &trans, &trans, &trans, &trans, &trans, \
+  &trans, &trans, &trans, &trans, &trans, &trans, &trans, &trans, &trans, &trans
 )
 
 ZMK_BASE_LAYER(U_EXTRA,

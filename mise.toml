@@ -1,0 +1,3 @@
+[tasks.shell]
+description = "Enter the nix dev shell (toolchain, west); exit leaves it"
+run = "nix develop -c $SHELL"
