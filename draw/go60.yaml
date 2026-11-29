@@ -1,0 +1,792 @@
+layout: {zmk_keyboard: go60}
+layers:
+  Base:
+  - Bspc
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - {t: \, s: '|'}
+  - {t: Alt, h: sticky}
+  - B
+  - L
+  - D
+  - W
+  - Z
+  - {t: '''', s: _}
+  - F
+  - O
+  - U
+  - J
+  - {t: '=', s: +}
+  - Esc
+  - {t: N, h: Gui}
+  - {t: R, h: Alt}
+  - {t: T, h: Ctrl}
+  - {t: S, h: Shift}
+  - {t: G, h: Gui}
+  - {t: Y, h: Gui}
+  - {t: H, h: Shift}
+  - {t: A, h: Ctrl}
+  - {t: E, h: Alt}
+  - {t: I, h: Gui}
+  - {t: ',', s: '?'}
+  - Shift
+  - {t: Q, h: Button}
+  - {t: X, h: Alt}
+  - {t: M, h: Ctrl+Alt}
+  - {t: C, h: Shift+Alt}
+  - {t: V, h: Alt}
+  - K
+  - P
+  - {t: ., s: '>'}
+  - {t: '-', h: Alt, s: '"'}
+  - {t: /, s: <}
+  - Shift
+  - Copy
+  - Paste
+  - App Switch
+  - {t: Spotlight, h: Gui}
+  - {t: '[', s: '{'}
+  - {t: ']', s: '}'}
+  - {t: Spc, h: Nav}
+  - {t: Tab, h: Mouse}
+  - {t: Esc, h: Media}
+  - {t: Sticky Shift, h: Fun}
+  - {t: Enter, h: Sym}
+  - {t: Bspc, h: Num}
+  Alt:
+  - Bspc
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - {t: \, s: '|'}
+  - {t: Alt, h: sticky}
+  - B
+  - L
+  - D
+  - W
+  - Z
+  - {t: '''', s: _}
+  - F
+  - O
+  - U
+  - J
+  - {t: '=', s: +}
+  - Esc
+  - {t: N, h: Gui}
+  - {t: R, h: Alt}
+  - {t: T, h: Ctrl}
+  - {t: S, h: Shift}
+  - {t: G, h: Gui}
+  - {t: Y, h: Gui}
+  - {t: H, h: Shift}
+  - {t: A, h: Ctrl}
+  - {t: E, h: Alt}
+  - {t: I, h: Gui}
+  - {t: ',', s: '?'}
+  - Shift
+  - {t: Q, h: Button}
+  - {t: X, h: Alt}
+  - {t: M, h: Ctrl+Alt}
+  - {t: C, h: Shift+Alt}
+  - {t: V, h: Alt}
+  - K
+  - P
+  - {t: ., s: '>'}
+  - {t: '-', h: Alt, s: '"'}
+  - {t: /, s: <}
+  - Shift
+  - Copy
+  - Paste
+  - App Switch
+  - {t: Spotlight, h: Gui}
+  - {t: '[', s: '{'}
+  - {t: ']', s: '}'}
+  - '&ak_sc'
+  - '&ak_tab'
+  - {t: Esc, h: Media}
+  - {t: Sticky Shift, h: Fun}
+  - {t: Enter, h: Sym}
+  - {t: Bspc, h: Num}
+  Caps:
+  - Bspc
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - {t: \, s: '|'}
+  - {t: Alt, h: sticky}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - _
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {t: '=', s: +}
+  - Esc
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {t: ',', s: '?'}
+  - Shift
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - Shift
+  - Copy
+  - Paste
+  - ''
+  - {t: Spotlight, h: Gui}
+  - {t: '[', s: '{'}
+  - {t: ']', s: '}'}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  Qwerty:
+  - Bspc
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - {t: \, s: '|'}
+  - {t: Alt, h: sticky}
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - {t: '=', s: +}
+  - Esc
+  - {t: A, h: Gui}
+  - {t: S, h: Alt}
+  - {t: D, h: Ctrl}
+  - {t: F, h: Shift}
+  - {t: G, h: Gui}
+  - {t: H, h: Gui}
+  - {t: J, h: Shift}
+  - {t: K, h: Ctrl}
+  - {t: L, h: Alt}
+  - {t: '''', h: Gui}
+  - {t: ',', s: '?'}
+  - Shift
+  - {t: Z, h: Button}
+  - {t: X, h: Alt}
+  - {t: C, h: Alt+Ctrl}
+  - {t: V, h: Alt+Shift}
+  - B
+  - N
+  - {t: M, h: Alt+Ctrl}
+  - ','
+  - {t: ., h: Alt}
+  - {t: /, h: Button}
+  - Shift
+  - Copy
+  - Paste
+  - App Switch
+  - {t: Spotlight, h: Gui}
+  - {t: '[', s: '{'}
+  - {t: ']', s: '}'}
+  - {t: Spc, h: Nav}
+  - {t: Tab, h: Mouse}
+  - {t: Esc, h: Media}
+  - {t: Del, h: Fun}
+  - {t: Enter, h: Sym}
+  - {t: Bspc, h: Num}
+  Tap:
+  - Bspc
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - {t: \, s: '|'}
+  - {t: Alt, h: sticky}
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - {t: '=', s: +}
+  - Esc
+  - A
+  - S
+  - D
+  - F
+  - G
+  - H
+  - J
+  - K
+  - L
+  - ''''
+  - {t: ',', s: '?'}
+  - Shift
+  - Z
+  - X
+  - C
+  - V
+  - B
+  - N
+  - M
+  - ','
+  - .
+  - /
+  - Shift
+  - Copy
+  - Paste
+  - ''
+  - {t: Spotlight, h: Gui}
+  - {t: '[', s: '{'}
+  - {t: ']', s: '}'}
+  - Spc
+  - Tab
+  - Esc
+  - Del
+  - Enter
+  - Bspc
+  Button:
+  - Bspc
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - {t: \, s: '|'}
+  - {t: Alt, h: sticky}
+  - Undo
+  - Cut
+  - Copy
+  - Paste
+  - Redo
+  - Redo
+  - Paste
+  - Copy
+  - Cut
+  - Undo
+  - {t: '=', s: +}
+  - Esc
+  - Gui
+  - Alt
+  - Ctrl
+  - Shift
+  - Gui
+  - Gui
+  - Shift
+  - Ctrl
+  - Alt
+  - Gui
+  - {t: ',', s: '?'}
+  - Shift
+  - {t: Undo, type: held}
+  - Cut
+  - Copy
+  - Paste
+  - Redo
+  - Redo
+  - Paste
+  - Copy
+  - Cut
+  - Undo
+  - Shift
+  - Copy
+  - Paste
+  - ''
+  - {t: Spotlight, h: Gui}
+  - {t: '[', s: '{'}
+  - {t: ']', s: '}'}
+  - Left Click
+  - Right Click
+  - Middle Click
+  - Middle Click
+  - Right Click
+  - Left Click
+  Nav:
+  - Bspc
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - {t: \, s: '|'}
+  - {t: Alt, h: sticky}
+  - ''
+  - {t: Tap, h: 2× tap}
+  - {t: Qwerty, h: 2× tap}
+  - {t: Base, h: 2× tap}
+  - {t: Alt, h: 2× tap}
+  - Redo
+  - Paste
+  - Copy
+  - Cut
+  - Undo
+  - {t: '=', s: +}
+  - Esc
+  - Gui
+  - Alt
+  - Ctrl
+  - Shift
+  - Gui
+  - ←
+  - ↓
+  - ↑
+  - →
+  - Caps Word
+  - {t: ',', s: '?'}
+  - Shift
+  - ''
+  - Alt
+  - {t: Num, h: 2× tap}
+  - {t: Nav, h: 2× tap}
+  - ''
+  - Home
+  - PgDn
+  - PgUp
+  - End
+  - Ins
+  - Shift
+  - Copy
+  - Paste
+  - ''
+  - {t: Spotlight, h: Gui}
+  - {t: '[', s: '{'}
+  - {t: ']', s: '}'}
+  - {type: held}
+  - ''
+  - ''
+  - Del
+  - Enter
+  - Bspc
+  Mouse:
+  - Bspc
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - {t: \, s: '|'}
+  - {t: Alt, h: sticky}
+  - ''
+  - {t: Tap, h: 2× tap}
+  - {t: Qwerty, h: 2× tap}
+  - {t: Base, h: 2× tap}
+  - ''
+  - Redo
+  - Paste
+  - Copy
+  - Cut
+  - Undo
+  - {t: '=', s: +}
+  - Esc
+  - Gui
+  - Alt
+  - Ctrl
+  - Shift
+  - Gui
+  - Mouse ←
+  - Mouse ↓
+  - Mouse ↑
+  - Mouse →
+  - Esc
+  - {t: ',', s: '?'}
+  - Shift
+  - ''
+  - Alt
+  - {t: Sym, h: 2× tap}
+  - {t: Mouse, h: 2× tap}
+  - ''
+  - Scroll ←
+  - Scroll ↓
+  - Scroll ↑
+  - Scroll →
+  - ''
+  - Shift
+  - Copy
+  - Paste
+  - ''
+  - {t: Spotlight, h: Gui}
+  - {t: '[', s: '{'}
+  - {t: ']', s: '}'}
+  - ''
+  - {type: held}
+  - ''
+  - Middle Click
+  - Right Click
+  - Left Click
+  Media:
+  - Bspc
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - {t: \, s: '|'}
+  - {t: Alt, h: sticky}
+  - Boot
+  - {t: Tap, h: 2× tap}
+  - {t: Qwerty, h: 2× tap}
+  - {t: Base, h: 2× tap}
+  - ''
+  - RGB Eff
+  - RGB Hue
+  - RGB Sat
+  - RGB Bri
+  - RGB On
+  - {t: '=', s: +}
+  - Esc
+  - Gui
+  - Alt
+  - Ctrl
+  - Shift
+  - Gui
+  - $$mdi:skip-backward$$
+  - $$mdi:volume-medium$$
+  - $$mdi:volume-high$$
+  - $$mdi:skip-forward$$
+  - Ext Pwr
+  - {t: ',', s: '?'}
+  - Shift
+  - ''
+  - Alt
+  - {t: Fun, h: 2× tap}
+  - {t: Media, h: 2× tap}
+  - ''
+  - BT 1
+  - BT 2
+  - BT 3
+  - BT 4
+  - USB/BLE
+  - Shift
+  - Copy
+  - Paste
+  - ''
+  - {t: Spotlight, h: Gui}
+  - {t: '[', s: '{'}
+  - {t: ']', s: '}'}
+  - ''
+  - ''
+  - {type: held}
+  - $$mdi:volume-off$$
+  - STOP
+  - $$mdi:play-pause$$
+  Num:
+  - Bspc
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - {t: \, s: '|'}
+  - {t: Alt, h: sticky}
+  - '['
+  - '7'
+  - '8'
+  - '9'
+  - ']'
+  - ''
+  - {t: Base, h: 2× tap}
+  - {t: Qwerty, h: 2× tap}
+  - {t: Tap, h: 2× tap}
+  - ''
+  - {t: '=', s: +}
+  - Esc
+  - ;
+  - '4'
+  - '5'
+  - '6'
+  - '='
+  - Gui
+  - Shift
+  - Ctrl
+  - Alt
+  - Gui
+  - {t: ',', s: '?'}
+  - Shift
+  - '`'
+  - '1'
+  - '2'
+  - '3'
+  - \
+  - .
+  - {t: Num, h: 2× tap}
+  - {t: Nav, h: 2× tap}
+  - Alt
+  - ','
+  - Shift
+  - Copy
+  - Paste
+  - ''
+  - {t: Spotlight, h: Gui}
+  - {t: '[', s: '{'}
+  - {t: ']', s: '}'}
+  - '0'
+  - '-'
+  - .
+  - ''
+  - ''
+  - {type: held}
+  Sym:
+  - Bspc
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - {t: \, s: '|'}
+  - {t: Alt, h: sticky}
+  - '{'
+  - '&'
+  - '*'
+  - (
+  - '}'
+  - ''
+  - {t: Base, h: 2× tap}
+  - {t: Qwerty, h: 2× tap}
+  - {t: Tap, h: 2× tap}
+  - ''
+  - {t: '=', s: +}
+  - Esc
+  - ':'
+  - $
+  - '%'
+  - ^
+  - +
+  - Gui
+  - Shift
+  - Ctrl
+  - Alt
+  - Gui
+  - {t: ',', s: '?'}
+  - Shift
+  - '~'
+  - '!'
+  - '@'
+  - '#'
+  - '|'
+  - ''
+  - {t: Sym, h: 2× tap}
+  - {t: Mouse, h: 2× tap}
+  - Alt
+  - ''
+  - Shift
+  - Copy
+  - Paste
+  - ''
+  - {t: Spotlight, h: Gui}
+  - {t: '[', s: '{'}
+  - {t: ']', s: '}'}
+  - )
+  - _
+  - (
+  - ''
+  - {type: held}
+  - ''
+  Fun:
+  - Bspc
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - {t: \, s: '|'}
+  - {t: Alt, h: sticky}
+  - F12
+  - F7
+  - F8
+  - F9
+  - PSCRN
+  - ''
+  - {t: Base, h: 2× tap}
+  - {t: Qwerty, h: 2× tap}
+  - {t: Tap, h: 2× tap}
+  - Boot
+  - {t: '=', s: +}
+  - Esc
+  - F11
+  - F4
+  - F5
+  - F6
+  - SLCK
+  - Gui
+  - Shift
+  - Ctrl
+  - Alt
+  - Gui
+  - {t: ',', s: '?'}
+  - Shift
+  - F10
+  - F1
+  - F2
+  - F3
+  - PAUSE BREAK
+  - ''
+  - {t: Fun, h: 2× tap}
+  - {t: Media, h: 2× tap}
+  - Alt
+  - ''
+  - Shift
+  - Copy
+  - Paste
+  - ''
+  - {t: Spotlight, h: Gui}
+  - {t: '[', s: '{'}
+  - {t: ']', s: '}'}
+  - Spc
+  - Tab
+  - APP
+  - {type: held}
+  - ''
+  - ''
+combos:
+- p: [38, 39, 40]
+  k: Enter
+  l: [Base, Alt, Qwerty]
+- p: [39, 40]
+  k: {t: Esc, s: '`'}
+  l: [Base, Alt, Qwerty]
+- p: [39, 38]
+  k: ( )
+  l: [Base, Alt, Qwerty]
+- p: [44, 45]
+  k: {t: ;, s: ':'}
+  l: [Base, Alt, Qwerty]
+- p: [40, 41]
+  k: '{ }'
+  l: [Base, Alt, Qwerty]
+- p: [43, 45]
+  k: =>
+  l: [Base, Alt, Qwerty]
+- p: [43, 46]
+  k: <=
+  l: [Base, Alt, Qwerty]
+- p: [43, 44]
+  k: {t: ',', s: '?'}
+  l: [Base, Alt]
+  hidden: true
+- p: [54, 15, 34]
+  k: '&ip'
+  l: [Base, Alt]
+  hidden: true
+- p: [54, 15, 33]
+  k: '&ep'
+  l: [Base, Alt]
+  hidden: true
+- p: [54, 16, 34]
+  k: '&iw'
+  l: [Base, Alt]
+  hidden: true
+- p: [54, 16, 33]
+  k: '&ew'
+  l: [Base, Alt]
+  hidden: true
+- p: [59, 46]
+  k: '&i'
+  l: [Base, Alt]
+  hidden: true
+- p: [50, 49]
+  k: Enter
+  l: [Base, Alt, Qwerty]
+  hidden: true
+- p: [28, 21]
+  k: RGB BRD
+  l: [Media]
+  hidden: true
+- p: [28, 20]
+  k: RGB SAD
+  l: [Media]
+  hidden: true

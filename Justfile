@@ -114,6 +114,17 @@ draw: _check_yq_version
     keymap -c "{{ draw }}/config.yaml" draw "{{ draw }}/overview.yaml" -k "ferris/sweep" >"{{ draw }}/overview.svg"
     sed -i '/<text.*class="label"/d' "{{ draw }}/overview.svg"
 
+# parse & plot the go60 keymap
+[group('build & draw')]
+draw-go60:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cfg="{{ draw }}/go60-config.yaml"
+    keymap -c "$cfg" parse -z "{{ config }}/go60.keymap" \
+        -l Base Alt Caps Qwerty Tap Button Nav Mouse Media Num Sym Fun >"{{ draw }}/go60.yaml"
+    keymap -c "$cfg" draw "{{ draw }}/go60.yaml" -d "{{ draw }}/go60-layout.dtsi" \
+        -s Base Nav Mouse Sym Num Fun Media Button >"{{ draw }}/go60.svg"
+
 # initialize the west workspace
 [group('workspace')]
 init:
