@@ -33,7 +33,7 @@ manifest:
   projects:
     - name: zmk
       remote: moergo
-      revision: zephyr-4-1
+      revision: 0f473e1861bdc9fe938c5ad89f4a2bdb847e0118 # zephyr-4-1 (2026-11-30)
       import: app/west.yml
 
     # ZMK modules
