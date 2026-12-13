@@ -1,0 +1,20 @@
+DT_COMPAT_CIRQUE_PINNACLE_ROBUST := cirque,pinnacle-robust
+DT_COMPAT_ZMK_BEHAVIOR_PINNACLE_CALIBRATE := zmk,behavior-pinnacle-calibrate
+
+config INPUT_PINNACLE_ROBUST
+	bool "Cirque Pinnacle trackpad driver with startup retries and recovery"
+	default $(dt_compat_enabled,$(DT_COMPAT_CIRQUE_PINNACLE_ROBUST))
+	depends on INPUT
+	select GPIO
+	select SPI if $(dt_compat_on_bus,$(DT_COMPAT_CIRQUE_PINNACLE_ROBUST),spi)
+	select I2C if $(dt_compat_on_bus,$(DT_COMPAT_CIRQUE_PINNACLE_ROBUST),i2c)
+	select ZMK_LOW_PRIORITY_WORK_QUEUE
+	help
+	  Copy of Zephyr's cirque,pinnacle driver (drivers/input/input_pinnacle.c)
+	  that retries a failed startup, calibrates after a delay, can be
+	  recalibrated from a key, and recovers if the data-ready pin gets stuck.
+
+config ZMK_BEHAVIOR_PINNACLE_CALIBRATE
+	bool
+	default $(dt_compat_enabled,$(DT_COMPAT_ZMK_BEHAVIOR_PINNACLE_CALIBRATE))
+	depends on INPUT_PINNACLE_ROBUST

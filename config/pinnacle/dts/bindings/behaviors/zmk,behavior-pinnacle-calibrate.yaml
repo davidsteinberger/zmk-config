@@ -1,0 +1,8 @@
+description: |
+  Recalibrates every cirque,pinnacle-robust trackpad on both halves, half a
+  second after the key is pressed and once the pad has been untouched for
+  calibration-idle-ms. Keep hands off the trackpads meanwhile.
+
+compatible: "zmk,behavior-pinnacle-calibrate"
+
+include: zero_param.yaml

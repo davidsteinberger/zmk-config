@@ -48,6 +48,11 @@
 
 #define U_BOOT &u_bootloader
 
+// Recalibrate trackpads; boards with a pad define it before including this file
+#ifndef U_PAD_CAL
+#define U_PAD_CAL U_NU
+#endif
+
 #define U_RGB_TOG &rgb_ug RGB_TOG
 #define U_RGB_EFF &rgb_ug RGB_EFF
 #define U_RGB_HUI &rgb_ug RGB_HUI
@@ -517,7 +522,7 @@ ZMK_BASE_LAYER(U_NAV,
 
 ZMK_BASE_LAYER(U_MOUSE,
   U_NP,     &u_to_U_TAP, &u_to_U_EXTRA, &u_to_U_BASE,  U_NA,                                          U_RDO,  U_PST,  U_CPY,  U_CUT,  U_UND,   \
-  &kp LGUI, &kp LALT,    &kp LCTRL,      &kp LSHFT,     &kp LGUI,                                      U_MS_L, U_MS_D, U_MS_U, U_MS_R, &kp ESC, \
+  &kp LGUI, &kp LALT,    &kp LCTRL,      &kp LSHFT,     &kp LGUI,                                      U_MS_L, U_MS_D, U_MS_U, U_MS_R, U_PAD_CAL, \
   U_NA,     &kp RALT,    &u_to_U_SYM,   &u_to_U_MOUSE, U_NA,                                          U_WH_L, U_WH_D, U_WH_U, U_WH_R, U_NU,    \
   U_NP,     U_NP,        U_NA,          U_NA,          U_NA,                                          U_BTN2, U_BTN1, U_BTN3, U_NP,   U_NP
 )

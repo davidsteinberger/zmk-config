@@ -1,0 +1,8 @@
+# Makes this config repo a Zephyr module, so the code under pinnacle/ gets
+# built. Zephyr finds it because config/ is the west manifest project.
+name: zmk-config-pinnacle
+build:
+  cmake: pinnacle
+  kconfig: pinnacle/Kconfig
+  settings:
+    dts_root: pinnacle

@@ -18,8 +18,26 @@
 )
 
 #include "./go60-key-labels.h"
+#define U_PAD_CAL &pad_cal
 #include "custom.keymap"
 #include "./go60-cirque.dtsi"
+
+// Use the trackpad driver from config/pinnacle (retries a failed startup,
+// calibrates again after a delay, recovers a stuck data-ready pin).
+&glidepoint {
+    compatible = "cirque,pinnacle-robust";
+    calibration-delay-ms = <2000>;
+};
+
+/ {
+    behaviors {
+        // Node name is sent to the other half: keep it at 8 characters max.
+        pad_cal: pad_cal {
+            compatible = "zmk,behavior-pinnacle-calibrate";
+            #binding-cells = <0>;
+        };
+    };
+};
 
 // Alt+Tab swapper, requires PR #1366
 ZMK_BEHAVIOR(swapper, tri_state,

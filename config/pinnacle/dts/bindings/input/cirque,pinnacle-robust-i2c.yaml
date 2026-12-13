@@ -1,0 +1,8 @@
+description: |
+  Cirque Pinnacle 1CA027 trackpad on I2C. Same properties as Zephyr's
+  cirque,pinnacle, plus startup retries, delayed calibration and a watchdog
+  for a stuck data-ready pin.
+
+compatible: "cirque,pinnacle-robust"
+
+include: ["i2c-device.yaml", "cirque,pinnacle-common.yaml", "cirque,pinnacle-robust-common.yaml"]

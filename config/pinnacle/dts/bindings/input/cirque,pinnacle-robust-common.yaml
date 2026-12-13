@@ -1,0 +1,31 @@
+properties:
+  calibration-delay-ms:
+    type: int
+    default: 2000
+    description: |
+      After startup, calibrate the pad again once this much time has passed.
+      The pad also calibrates during its reset, which happens right after
+      waking, often with a hand next to it. 0 disables the second calibration.
+
+  calibration-idle-ms:
+    type: int
+    default: 1000
+    description: |
+      Calibrations (the delayed one and the key's) wait until the pad has not
+      been touched for this long, so no finger is on it while it measures.
+
+  init-retries:
+    type: int
+    default: 10
+    description: |
+      How many times to try setting the pad up before giving up. Between
+      attempts the pad gets a software reset and the wait grows from 100 ms
+      to at most 1 s.
+
+  watchdog-interval-ms:
+    type: int
+    default: 500
+    description: |
+      How often to check for a data-ready pin that stays high without being
+      serviced. If it is high on two checks in a row, the pending packet is
+      read, which drops the pin and re-arms the interrupt. 0 disables it.
