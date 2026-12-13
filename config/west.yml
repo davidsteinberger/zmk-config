@@ -29,11 +29,16 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: moergo
       url-base: https://github.com/moergo-sc
+    - name: davidsteinberger
+      url-base: https://github.com/davidsteinberger
 
   projects:
+    # MoErgo's zephyr-4-1 (the only branch with the Go60) plus zmkfirmware/zmk#3110,
+    # which MoErgo only cherry-picked to their Zephyr 3.5 main (moergo-sc/zmk#43).
+    # Drop the fork once zephyr-4-1 has it.
     - name: zmk
-      remote: moergo
-      revision: zephyr-4-1
+      remote: davidsteinberger
+      revision: zephyr-4-1-split-input-queue
       import: app/west.yml
 
     # ZMK modules
