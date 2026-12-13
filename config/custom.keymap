@@ -31,6 +31,9 @@
 #define U_CUT &kp LG(X)
 #define U_UND &kp LG(Z)
 
+// Hyper: Cmd+Ctrl+Alt+Shift. Mods on a modifier key stay held (explicit mods).
+#define U_HYPER LS(LC(LA(LGUI)))
+
 #define U_BTN1 &mkp LCLK
 #define U_BTN2 &mkp RCLK
 #define U_BTN3 &mkp MCLK
@@ -466,14 +469,14 @@ ZMK_COMBO(lt, &equal_left, RB1 RB4, U_BASE U_ALT U_EXTRA, 300)
 ZMK_BASE_LAYER(U_BASE,
   &kp B,             &kp L,          &kp D,               &kp W,               &kp Z,                 &apos_under,      &kp F,              &kp O,            &kp U,           &kp J,          \
   U_MTL(LGUI, N),    U_MTL(LALT, R), U_MTL(LCTRL, T),     U_MTL_f(LSHFT,S),    U_MTL(LGUI, G),        U_MTR(LGUI, Y),   U_MTR_f(LSHIFT, H), U_MTR(LCTRL, A),  U_MTR(LALT, E),  U_MTR(LGUI, I), \
-  U_LT(U_BUTTON, Q), U_MTL(RALT, X), U_MTL(LA(LCTRL), M), U_MTL(LA(LSHFT), C), U_MTL(LALT, V),        &kp K,            &kp P,              &dot_gt,          &ralt_minus_dqt, &slash_lt ,     \
+  U_LT(U_BUTTON, Q), U_MTL(RALT, X), U_MTL(LA(LSHFT), M), U_MTL(U_HYPER, C),    U_MTL(LALT, V),        &kp K,            U_MTR(U_HYPER, P),  &dot_gt,          &ralt_minus_dqt, &slash_lt ,     \
   U_NP,              U_NP,           U_LT(U_MEDIA, ESC),  &lt U_NAV SPACE,     U_LT(U_MOUSE, TAB),    U_LT(U_SYM, RET), U_LT(U_NUM, BSPC),  &mo_sk U_FUN 0,        U_NP,            U_NP
 )
 
 ZMK_BASE_LAYER(U_ALT,
   &kp B,             &kp L,          &kp D,               &kp W,               &kp Z,                 &apos_under,       &kp F,              &kp O,            &kp U,           &kp J,          \
   U_MTL(LGUI, N),    U_MTL(LALT, R), U_MTL(LCTRL, T),     U_MTL_f(LSHFT,S),    U_MTL(LGUI, G),        U_MTR(LGUI, Y),    U_MTR_f(LSHIFT, H), U_MTR(LCTRL, A),  U_MTR(LALT, E),  U_MTR(LGUI, I), \
-  U_LT(U_BUTTON, Q), U_MTL(RALT, X), U_MTL(LA(LCTRL), M), U_MTL(LA(LSHFT), C), U_MTL(LALT, V),        &kp K,             &kp P,              &dot_gt,          &ralt_minus_dqt, &slash_lt ,     \
+  U_LT(U_BUTTON, Q), U_MTL(RALT, X), U_MTL(LA(LSHFT), M), U_MTL(U_HYPER, C),    U_MTL(LALT, V),        &kp K,             U_MTR(U_HYPER, P),  &dot_gt,          &ralt_minus_dqt, &slash_lt ,     \
   U_NP,              U_NP,           U_LT(U_MEDIA, ESC),  &ak_sc,              &ak_tab,               U_LT(U_SYM, RET),  U_LT(U_NUM, BSPC),  &mo_sk U_FUN 0,        U_NP,            U_NP
 )
 
