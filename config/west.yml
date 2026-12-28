@@ -38,7 +38,7 @@ manifest:
     # Drop the fork once zephyr-4-1 has it.
     - name: zmk
       remote: davidsteinberger
-      revision: zephyr-4-1-split-input-queue
+      revision: b4d657e52028c5f3c513e2e95898ee79b3e8e575 # zephyr-4-1-split-input-queue (2026-12-28)
       import: app/west.yml
 
     # ZMK modules
@@ -50,7 +50,7 @@ manifest:
       revision: b50d514219c5ad61198f9a8be137c59d0674b11c # main (2026-10-19)
     - name: zmk-helpers
       path: modules/zmk/helpers
-      revision: 7bcba18fc8df27303eb92a435d33ea870cc51f98 # main (2026-10-19)
+      revision: 27cb9354c0076cf101ba0f6a381bfb58a42071c8 # main (2026-12-28)
     - name: zmk-leader-key
       path: modules/zmk/leader-key
       revision: 4745294d5f2bc12bbdf91471dd85bfbdbb35c47d # main (2026-10-19)
